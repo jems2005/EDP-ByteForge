@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ByteForge — Premium Laptops</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+
+</head>
+
+<body>
+    <div id="cursor"></div>
+    <div id="cursor-ring"></div>
+    <div id="scroll-progress"></div>
+    <div id="sidebar-overlay"></div>
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar" role="navigation" aria-label="Main navigation">
+        <button id="sidebar-close" aria-label="Close sidebar">✕</button>
+        <div class="sidebar-logo">ByteForge</div>
+        <div class="sidebar-tag">// PREMIUM LAPTOPS PH</div>
+        <nav>
+            <a href="#hero" onclick="closeSidebar()"><span class="icon">🏠</span>Home</a
+        >
+        <a href="#products-sec" onclick="closeSidebar()"
+          ><span class="icon">💻</span>Products</a
+        >
+        <a href="#brands" onclick="closeSidebar()"
+          ><span class="icon">🏷️</span>Brands</a
+        >
+        <a href="#video-section" onclick="closeSidebar()"
+          ><span class="icon">▶️</span>Watch</a
+        >
+        <a href="#contact-section" onclick="closeSidebar()"
+          ><span class="icon">📬</span>Contact</a
+        >
+      </nav>
+      <div class="sidebar-footer">
+        <kbd>ESC</kbd> Close &nbsp;·&nbsp; <kbd>M</kbd> Menu<br />
+        <kbd>/</kbd> Shortcuts &nbsp;·&nbsp; <kbd>C</kbd> Cart<br />
+        <kbd>P</kbd> Products
+      </div>
+    </aside>
+
+    <!-- TOPBAR -->
+    <header id="topbar">
+      <button id="menu-btn" aria-label="Open menu" aria-expanded="false">
+        ☰ MENU
+      </button>
+      <div class="topbar-logo">BYTE<span>FORGE</span></div>
+      <div class="topbar-right">
+        <button class="cart-btn" id="cart-open-btn" aria-label="Open cart">
+          🛒 Cart
+          <div id="cart-count">0</div>
+        </button>
+      </div>
+    </header>
+
+    <!-- TOASTS -->
+    <div id="toast-container" aria-live="polite"></div>
+    <!-- RESIZE INDICATOR -->
+    <div id="resize-indicator"><span id="win-size">0×0</span></div>
+
+    <!-- SHORTCUTS MODAL -->
+    <div id="shortcuts-modal" role="dialog" aria-modal="true">
+      <div class="modal-box">
+        <h3>⌨️ Shortcuts</h3>
+        <p class="sub">Navigate ByteForge without a mouse</p>
+        <div class="shortcut-row">
+          <span class="desc">Open / Close Menu</span>
+          <div class="keys"><kbd>M</kbd></div>
+        </div>
+        <div class="shortcut-row">
+          <span class="desc">Open Cart</span>
+          <div class="keys"><kbd>C</kbd></div>
+        </div>
+        <div class="shortcut-row">
+          <span class="desc">Close Panel / Modal</span>
+          <div class="keys"><kbd>ESC</kbd></div>
+        </div>
+        <div class="shortcut-row">
+          <span class="desc">Show Shortcuts</span>
+          <div class="keys"><kbd>/</kbd></div>
+        </div>
+        <div class="shortcut-row">
+          <span class="desc">Jump to Products</span>
+          <div class="keys"><kbd>P</kbd></div>
+        </div>
+        <button class="modal-close" id="modal-close-btn">
+          Close — or press ESC
+        </button>
+      </div>
+    </div>
+
+    <!-- CART PANEL -->
+    <aside id="cart-panel" aria-label="Shopping cart">
+      <div class="cart-header">
+        <h3>Your Cart</h3>
+        <button id="cart-close" aria-label="Close cart">✕</button>
+      </div>
+      <div id="cart-items">
+        <div class="cart-empty">
+          <span>🛒</span>Your cart is empty.<br />Find your perfect laptop
+          below!
+        </div>
+      </div>
+      <div class="cart-footer" id="cart-footer">
+        <div class="cart-total">
+          <span>Total</span><strong id="cart-total-price">₱0</strong>
+        </div>
+        <button class="checkout-btn" onclick="handleCheckout()">
+          Checkout →
+        </button>
+      </div>
+    </aside>
+
+    <!-- ===== HERO WITH VIDEO PARALLAX ===== -->
+    <section id="hero" aria-label="Hero">
+      <!--
+    VIDEO PARALLAX: The video is positioned absolute and scrolls
+    slower than the page content via JS, creating a parallax depth effect.
+    It uses a looping laptop/tech video as the background.
+  -->
+      <video
+        id="hero-video-bg"
+        autoplay
+        muted
+        loop
+        aria-hidden="true"
+        poster="https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=1600&q=80"
+      >
+        <!--
+      Primary: A free sample tech video
+      Fallback: poster image shows if video fails to load
+    -->
+        <source
+          src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4"
+          type="video/mp4"
+        />
+        <source
+          src="https://www.w3schools.com/html/mov_bbb.mp4"
+          type="video/mp4"
+        />
+      </video>
+
+      <div class="hero-vignette"></div>
+      <div class="hero-gradient"></div>
+      <div class="hero-orb o1"></div>
+      <div class="hero-orb o2"></div>
+
+      <div class="hero-content">
+        <div class="hero-eyebrow">// Next-Level Performance</div>
+        <h1 class="hero-title">POWER<span class="line2">YOUR WORLD</span></h1>
+        <p class="hero-subtitle">
+          Premium laptops for creators, coders &amp; professionals. Performance
+          without compromise — delivered to your door.
+        </p>
+        <div class="hero-ctas">
+          <button class="btn-primary" onclick="scrollToProducts()">
+            Shop Now
+          </button>
+          <button class="btn-outline" onclick="openSidebar()">
+            Browse Categories
+          </button>
+        </div>
+      </div>
+      <div class="hero-scroll" aria-hidden="true">
+        <span>SCROLL</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- TICKER -->
+    <div id="stats-ticker" aria-hidden="true">
+      <div class="ticker-inner">
+        <span>💻 500+ Laptop Models</span><span>⚡ Same-Day Delivery</span
+        ><span>🛡️ 3-Year Warranty</span> <span>🔧 Expert Support 24/7</span
+        ><span>📦 Free Nationwide Shipping</span><span>💳 0% Installment</span>
+        <span>🌟 50,000+ Happy Customers</span
+        ><span>🏆 Best Tech Retailer 2024</span>
+        <span>💻 500+ Laptop Models</span><span>⚡ Same-Day Delivery</span
+        ><span>🛡️ 3-Year Warranty</span> <span>🔧 Expert Support 24/7</span
+        ><span>📦 Free Nationwide Shipping</span><span>💳 0% Installment</span>
+        <span>🌟 50,000+ Happy Customers</span
+        ><span>🏆 Best Tech Retailer 2024</span>
+      </div>
+    </div>
+
+    <!-- BRANDS -->
+    <div id="brands">
+      <div class="brands-inner reveal">
+        <div class="brands-label">Authorized reseller of top global brands</div>
+        <div class="brands-grid">
+          <div class="brand-chip">ASUS ROG</div>
+          <div class="brand-chip">Apple</div>
+          <div class="brand-chip">Lenovo</div>
+          <div class="brand-chip">Dell</div>
+          <div class="brand-chip">HP</div>
+          <div class="brand-chip">Acer</div>
+          <div class="brand-chip">MSI</div>
+          <div class="brand-chip">Razer</div>
+          <div class="brand-chip">Microsoft</div>
+          <div class="brand-chip">Huawei</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCTS -->
+    <div id="products-sec">
+      <div class="section-wrap">
+        <div class="products-header reveal">
+          <div>
+            <div class="section-label">Our Collection</div>
+            <h2 class="section-title">TOP <em>PICKS</em></h2>
+          </div>
+          <div id="filter-bar" role="group" aria-label="Filter products">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="gaming">Gaming</button>
+            <button class="filter-btn" data-filter="pro">Pro / Creator</button>
+            <button class="filter-btn" data-filter="budget">Budget</button>
+          </div>
+        </div>
+        <div class="products-grid" id="products-grid" role="list"></div>
+      </div>
+    </div>
+
+    <!-- VIDEO SECTION -->
+    <div id="video-section">
+      <div class="section-wrap section-wrap--no-pad">
+        <div class="reveal reveal--pad-top">
+          <div class="section-label">See It In Action</div>
+          <h2 class="section-title">WATCH THE <em>POWER</em></h2>
+        </div>
+        <div class="video-inner video-inner--pad-bot">
+          <div class="video-container reveal">
+            <video
+              id="promo-video"
+              preload="metadata"
+              aria-label="ByteForge product showcase"
+              poster="https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=900&q=80"
+            >
+              <source
+                src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4"
+                type="video/mp4"
+              />
+              Your browser does not support HTML5 video.
+            </video>
+            <div class="video-overlay" id="video-overlay">
+              <div
+                class="play-icon"
+                id="play-btn"
+                role="button"
+                aria-label="Play video"
+                tabindex="0"
+              >
+                ▶
+              </div>
+            </div>
+          </div>
+          <div id="video-status">
+            <span class="tag">🎬 Video ready — click to play</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div id="contact-section">
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <div class="section-label">Get In Touch</div>
+          <h2>LET'S <span>TALK</span></h2>
+          <p>
+            Questions about a product, need a recommendation, or want to place a
+            bulk order? Our team is ready.
+          </p>
+          <ul class="contact-bullets">
+            <li>
+              <span class="ci">📍</span>3F Uptown Place Mall, BGC, Taguig City
+            </li>
+            <li><span class="ci">📞</span>+63 2 8888 BYTE (2983)</li>
+            <li><span class="ci">📧</span>hello@byteforge.ph</li>
+            <li><span class="ci">⏰</span>Mon–Sat: 9AM–8PM · Sun: 10AM–6PM</li>
+          </ul>
+        </div>
+        <div class="inquiry-form reveal">
+          <div id="form-success">
+            ✅ Message sent!<br />We'll get back to you within 24 hours.
+          </div>
+          <div id="form-body">
+            <div class="form-group">
+              <label for="f-name">Full Name *</label>
+              <input
+                type="text"
+                id="f-name"
+                placeholder="Juan dela Cruz"
+                autocomplete="name"
+              />
+              <div class="err-msg" id="err-name">Please enter your name.</div>
+            </div>
+            <div class="form-group">
+              <label for="f-email">Email Address *</label>
+              <input
+                type="email"
+                id="f-email"
+                placeholder="juan@example.com"
+                autocomplete="email"
+              />
+              <div class="err-msg" id="err-email">
+                Please enter a valid email.
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="f-interest">I'm Looking For</label>
+              <select id="f-interest">
+                <option value="">Select a category...</option>
+                <option>Gaming Laptops</option>
+                <option>Professional Workstations</option>
+                <option>Budget Laptops</option>
+                <option>Corporate / Bulk Order</option>
+                <option>Accessories & Peripherals</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="f-msg">Message *</label>
+              <textarea
+                id="f-msg"
+                rows="4"
+                placeholder="Tell us what you're looking for..."
+              ></textarea>
+              <div class="err-msg" id="err-msg">Please enter a message.</div>
+            </div>
+            <button class="form-submit" id="form-submit-btn">
+              Send Inquiry →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">ByteForge</div>
+          <p>
+            Your premier destination for high-performance laptops in the
+            Philippines. Engineered for those who refuse to settle.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Products</h4>
+          <a href="#products-sec">Gaming Laptops</a>
+            <a href="#products-sec">Workstations</a>
+            <a href="#products-sec">Budget Picks</a>
+            <a href="#products-sec">Accessories</a>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <a href="#">Warranty Info</a>
+                <a href="#">Repair Center</a>
+                <a href="#">FAQ</a>
+                <a href="#">Shipping Policy</a>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <a href="#">About Us</a>
+                <a href="#">Careers</a>
+                <a href="#contact-section">Contact</a>
+                <a href="#">Privacy Policy</a>
+            </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 ByteForge. All rights reserved.</p>
+                <p>PF 302 — Event Driven Programming | Mater Dei College</p>
+            </div>
+            </footer>
+
+            <!-- ================================================
+     JAVASCRIPT — ALL EVENT-DRIVEN FUNCTIONALITY
+================================================= -->
+
+            <script src="script.js"></script>
+</body>
+
+</html>
